@@ -1,4 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null
+  "framework": null,
+  "rewrites": [
+    { "source": "/wall", "destination": "/wall.html" },
+    { "source": "/moderate", "destination": "/moderate.html" }
+  ]
 }

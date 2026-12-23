@@ -25,7 +25,11 @@
 <dialog id="big">
   <form method="dialog">
     <img id="bigImg" alt="">
-    <div class="row"><p class="grow"><strong id="bigTitle"></strong><br><span id="bigAuthor" class="hint"></span></p><button class="btn">Закрыть</button></div>
+    <div class="row"><p class="grow"><strong id="bigTitle"></strong><br><span id="bigAuthor" class="hint"></span></p>
+      <button type="button" id="prev" class="ic" title="Предыдущая картина (←)" aria-label="Предыдущая картина">←</button>
+      <button type="button" id="next" class="ic" title="Следующая картина (→)" aria-label="Следующая картина">→</button>
+      <a id="bigSave" class="btn primary">Скачать</a>
+      <button class="btn">Закрыть</button></div>
   </form>
 </dialog>
 <script src="wall.js"></script>

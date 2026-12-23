@@ -61,7 +61,7 @@ $('exportDlg').addEventListener('close', async () => {
 /* ---------- Стена ---------- */
 
 const WALL_BYTES = 300 * 1024; // столько же принимает api/wall.js
-const SHARE_NOTE = 'Регистрация не нужна. Картина появится на стене после проверки, её увидят все посетители.';
+const SHARE_NOTE = 'Регистрация не нужна. Картина появится на стене после проверки, её увидят и смогут скачать все посетители.';
 function hasWall() {
   if (location.protocol.startsWith('http')) return true;
   toast('Стена работает только на опубликованном сайте');
@@ -90,7 +90,18 @@ async function wallFile() {
   }
   return null;
 }
+async function openWall() {
+  if (!hasWall()) return;
+  settle();
+  await autosave();
+  location.href = 'wall.html';
+}
 $('shareBtn').onclick = openShare;
+$('wallBtn').onclick = e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  openWall();
+};
 $('sCancel').onclick = () => $('shareDlg').close();
 $('shareDlg').querySelector('form').onsubmit = async e => {
   e.preventDefault();
@@ -137,7 +148,7 @@ function anchor(m, btn, onopen) {
 menu('fileMenu', 'fileBtn', 'file', {
   new: () => openSize('new'), resize: () => openSize('resize'), save: saveProject, clear: layerOps.clear, rename: renameProject,
   open: () => chooseFile('.nexel,.nazhim,application/json', openProject), import: () => chooseFile('image/*', importImage),
-  ref: () => chooseFile('image/*', addRef), share: openShare, wall: () => { if (hasWall()) open('wall.html', '_blank', 'noopener'); },
+  ref: () => chooseFile('image/*', addRef), share: openShare, wall: openWall,
 });
 menu('brushMenu', 'brushMenuBtn', 'brush', {
   test: () => panels.test.show(), export: () => exportBrushes([curBrush()], curBrush().name), exportAll: () => exportBrushes(brushes, 'Кисти'),

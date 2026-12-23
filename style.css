@@ -39,6 +39,8 @@ button { border: 0; background: none; cursor: pointer; touch-action: manipulatio
 }
 input[type=text], input[type=number], textarea { user-select: text; -webkit-user-select: text; background: var(--stage); caret-color: var(--accent); }
 .btn { white-space: nowrap; transition: background .15s; }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; color: var(--text); }
+a.btn.primary { color: var(--on-accent); }
 .btn:hover, select:hover { background: var(--hover); }
 .btn:active { background: var(--fill); }
 .btn.primary { background: var(--accent); color: var(--on-accent); font-weight: 600; }
@@ -299,18 +301,19 @@ hr { border: 0; border-top: 1px solid var(--raise); margin: 5px 0; }
 }
 
 /* Узкие окна и планшеты */
-@media (max-width: 1280px) {
+@media (max-width: 1390px) {
   .brand, .meter { display: none; }
   .gap { width: 2px; }
 }
-@media (max-width: 1150px) {
+@media (max-width: 1250px) {
   .bar { gap: 2px; padding: 0 4px; overflow-x: auto; scrollbar-width: none; }
   .bar > img, .long { display: none; }
   .bar .btn { padding: 0 8px; }
   .bar .seg button { padding: 0 6px; }
 }
-@media (max-width: 940px) {
+@media (max-width: 1040px) {
   #zoomIn, #zoomOut, #helpBtn { display: none; }
+  #dockBtn { position: sticky; right: 0; background: var(--panel); }
 }
 @media (max-width: 820px) {
   main { flex-direction: column; }
@@ -318,6 +321,5 @@ hr { border: 0; border-top: 1px solid var(--raise); margin: 5px 0; }
   .tools, .brushes { flex-direction: row; overflow: auto hidden; padding: 4px; }
   .dock, .left .dock { order: 0; position: absolute; top: 0; bottom: 0; right: 0; z-index: 5; background: var(--panel); display: none; box-shadow: -8px 0 24px rgb(0 0 0 / .4); }
   .dock-open .dock { display: flex; }
-  #dockBtn { position: sticky; right: 0; background: var(--panel); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
