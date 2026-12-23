@@ -201,6 +201,8 @@
   <button data-file="resize">Размер холста…</button>
   <button data-file="open">Открыть проект…</button>
   <button data-file="save">Сохранить проект <kbd>Ctrl+S</kbd></button>
+  <button data-file="share">Отправить на стену…</button>
+  <button data-file="wall">Открыть стену</button>
   <button data-file="import">Вставить картинку слоем…</button>
   <button data-file="ref" class="adv">Добавить референс…</button>
   <button data-file="rename">Переименовать рисунок…</button>
@@ -315,6 +317,17 @@
     <label class="field"><span>Увеличение</span><select id="xScale"></select></label>
     <p class="hint">Пиксели остаются чёткими при любом увеличении. Прозрачные места сохраняются.</p>
     <div class="actions"><button value="cancel" class="btn">Отмена</button><button value="ok" class="btn primary">Скачать</button></div>
+  </form>
+</dialog>
+
+<dialog id="shareDlg">
+  <form method="dialog">
+    <h2>Отправить на стену</h2>
+    <canvas id="sPreview" aria-hidden="true"></canvas>
+    <label class="field"><span>Название</span><input id="sTitle" type="text" maxlength="60" required autocomplete="off"></label>
+    <label class="field"><span>Автор</span><input id="sAuthor" type="text" maxlength="40" required autocomplete="nickname" placeholder="Имя или псевдоним"></label>
+    <p id="sNote" class="hint" role="status"></p>
+    <div class="actions"><button type="button" id="sCancel" class="btn">Отмена</button><button id="sSend" class="btn primary">Отправить</button></div>
   </form>
 </dialog>
 

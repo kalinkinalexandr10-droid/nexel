@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Стена Nexel: рисунки посетителей</title>
+<meta name="description" content="Рисунки, которые посетители сделали в Nexel. Нарисуйте свой и повесьте рядом, без регистрации.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="wall.css">
+</head>
+<body class="page">
+<header class="top">
+  <img src="icon.svg" alt="" width="24" height="24">
+  <h1>Стена</h1>
+  <span id="count" class="hint"></span>
+  <span class="push"></span>
+  <a class="btn primary" href="./">Нарисовать своё</a>
+</header>
+<main>
+  <div id="wall" class="hang"></div>
+  <p id="note" class="note" role="status">Загружаю картины…</p>
+  <button id="more" class="btn" hidden>Показать ещё</button>
+</main>
+<dialog id="big">
+  <form method="dialog">
+    <img id="bigImg" alt="">
+    <div class="row"><p class="grow"><strong id="bigTitle"></strong><br><span id="bigAuthor" class="hint"></span></p><button class="btn">Закрыть</button></div>
+  </form>
+</dialog>
+<script src="wall.js"></script>
+</body>
+</html>

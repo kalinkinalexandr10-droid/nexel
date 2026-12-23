@@ -1,0 +1,42 @@
+/* Стена и страница проверки. Цвета и кнопки берутся из style.css. */
+html, body.page { height: auto; min-height: 100%; overflow: visible; }
+body.page { display: block; background: var(--stage); font-size: 15px; user-select: text; -webkit-user-select: text; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 10px 20px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.top h1 { font-size: 18px; margin: 0; }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; color: var(--text); }
+a.btn.primary { color: var(--on-accent); }
+main { padding: 32px 20px 60px; display: grid; justify-items: center; gap: 28px; grid-template-columns: minmax(0, 1fr); }
+.note:empty { display: none; }
+.note { color: var(--dim); text-align: center; max-width: 46ch; }
+
+/* Ряды одной высоты, как развеска в галерее: ширина картины следует её пропорциям. */
+.hang { display: flex; flex-wrap: wrap; gap: 36px 28px; width: 100%; max-width: 1500px; }
+.hang:empty { display: none; }
+.hang::after { content: ""; flex: 1000 1 0; }
+.art { --k: 1; flex: var(--k) 1 calc(var(--k) * 210px); max-width: calc(var(--k) * 330px); padding: 0; text-align: left; display: flex; flex-direction: column; gap: 10px; border-radius: 3px; min-width: 130px; }
+.art img { width: 100%; height: auto; display: block; background: #fff; box-shadow: 0 10px 26px rgb(0 0 0 / .45); transition: transform .2s; }
+button.art:hover img { transform: translateY(-3px); }
+.pixel { image-rendering: pixelated; }
+.cap { display: grid; font-size: 14px; overflow-wrap: anywhere; }
+
+#big { width: fit-content; max-width: calc(100vw - 24px); max-height: none; padding: 14px; user-select: text; -webkit-user-select: text; }
+#big form { gap: 12px; }
+#big img { height: auto; display: block; margin: 0 auto; background: #fff; }
+#big p { overflow-wrap: anywhere; font-size: 15px; }
+
+/* Проверка */
+#login { display: grid; gap: 12px; width: min(340px, 100%); margin-top: 12vh; }
+#login input { height: 40px; padding: 0 12px; border: 0; border-radius: var(--r); background: var(--line); }
+#login .btn { height: 40px; }
+#desk { display: grid; gap: 26px; width: 100%; max-width: 1500px; grid-template-columns: minmax(0, 1fr); }
+#desk h2 { font-size: 17px; }
+.verdict { display: flex; gap: 4px; }
+.verdict .btn { flex: 1; padding: 0 8px; font-size: 13px; }
+.verdict .btn.del[aria-pressed=true] { background: #b8423f; color: #fff; }
+.art.del img { opacity: .35; }
+@media (max-width: 560px) {
+  .top { padding: 10px 12px; }
+  main { padding: 20px 12px 48px; }
+  .hang { gap: 24px 14px; }
+  .art { flex-basis: calc(var(--k) * 150px); }
+}

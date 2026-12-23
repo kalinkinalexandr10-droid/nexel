@@ -58,6 +58,62 @@ $('exportDlg').addEventListener('close', async () => {
   try { download(await toBlob(c), `${fileName()}-${stamp()}.png`); } catch { toast('Не хватило памяти. Выберите увеличение поменьше.'); }
 });
 
+/* ---------- Стена ---------- */
+
+const WALL_BYTES = 300 * 1024; // столько же принимает api/wall.js
+const SHARE_NOTE = 'Регистрация не нужна. Картина появится на стене после проверки, её увидят все посетители.';
+function hasWall() {
+  if (location.protocol.startsWith('http')) return true;
+  toast('Стена работает только на опубликованном сайте');
+  return false;
+}
+function openShare() {
+  if (!hasWall()) return;
+  settle();
+  composite(fullRect());
+  const k = Math.min(1, 640 / Math.max(doc.w, doc.h)), cv = $('sPreview');
+  cv.width = Math.max(1, Math.round(doc.w * k)); cv.height = Math.max(1, Math.round(doc.h * k));
+  cv.getContext('2d').drawImage(comp, 0, 0, cv.width, cv.height);
+  $('sTitle').value = /^Рисунок \d+$/.test(doc.name) ? '' : doc.name;
+  $('sAuthor').value = prefs.author || '';
+  $('sNote').textContent = SHARE_NOTE;
+  $('shareDlg').showModal();
+}
+/* PNG без потерь, а если он не влезает, WebP: чем больше рисунок, тем сильнее сжатие. */
+async function wallFile() {
+  composite(fullRect());
+  const { cv, ctx: x } = makeCanvas(doc.w, doc.h);
+  x.drawImage(comp, 0, 0);
+  for (const [type, q] of [['image/png'], ['image/webp', 0.95], ['image/webp', 0.85], ['image/webp', 0.7], ['image/webp', 0.5]]) {
+    const b = await toBlob(cv, type, q);
+    if (b.type === type && b.size <= WALL_BYTES) return b;
+  }
+  return null;
+}
+$('sCancel').onclick = () => $('shareDlg').close();
+$('shareDlg').querySelector('form').onsubmit = async e => {
+  e.preventDefault();
+  const title = $('sTitle').value.trim(), author = $('sAuthor').value.trim(), say = t => { $('sNote').textContent = t; };
+  if (!title || !author) return say('Впишите название и автора');
+  $('sSend').disabled = true;
+  say('Отправляю…');
+  try {
+    const file = await wallFile();
+    if (!file) return say('Рисунок слишком большой для стены. Уменьшите холст и попробуйте ещё раз.');
+    const form = new FormData();
+    form.append('title', title); form.append('author', author); form.append('file', file, 'art');
+    const r = await fetch('/api/wall', { method: 'POST', headers: { 'x-nexel': '1' }, body: form });
+    if (!r.ok) return say((await r.json().catch(() => ({}))).error || 'Стена сейчас не отвечает. Попробуйте позже.');
+    prefs.author = author; savePrefs();
+    $('shareDlg').close();
+    toast('Картина отправлена. Она появится на стене после проверки.');
+  } catch {
+    say('Не получилось отправить. Проверьте интернет и попробуйте ещё раз.');
+  } finally {
+    $('sSend').disabled = false;
+  }
+};
+
 /* ---------- Меню ---------- */
 
 function menu(id, btn, attr, ops, onopen) {
@@ -80,7 +136,7 @@ function anchor(m, btn, onopen) {
 menu('fileMenu', 'fileBtn', 'file', {
   new: () => openSize('new'), resize: () => openSize('resize'), save: saveProject, clear: layerOps.clear, rename: renameProject,
   open: () => chooseFile('.nexel,.nazhim,application/json', openProject), import: () => chooseFile('image/*', importImage),
-  ref: () => chooseFile('image/*', addRef),
+  ref: () => chooseFile('image/*', addRef), share: openShare, wall: () => { if (hasWall()) open('wall.html', '_blank', 'noopener'); },
 });
 menu('brushMenu', 'brushMenuBtn', 'brush', {
   test: () => panels.test.show(), export: () => exportBrushes([curBrush()], curBrush().name), exportAll: () => exportBrushes(brushes, 'Кисти'),
