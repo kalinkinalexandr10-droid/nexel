@@ -57,9 +57,10 @@ async function describe(key, name) {
 /* ---------- Показ ---------- */
 
 async function showPage(n) {
-  const items = (await readIndex(5 * 60e3))?.data.items || [], key = cached?.data.key;
+  // Минута здесь и минута в общем кэше: одобренное видно через одну-две минуты, а чтений хранилища мало.
+  const items = (await readIndex(60e3))?.data.items || [], key = cached?.data.key;
   const part = await Promise.all(items.slice(n * PAGE, (n + 1) * PAGE).map(x => describe(key, x)));
-  return json({ items: part, total: items.length, more: items.length > (n + 1) * PAGE }, 200, 'public, max-age=0, s-maxage=600, stale-while-revalidate=600');
+  return json({ items: part, total: items.length, more: items.length > (n + 1) * PAGE }, 200, 'public, max-age=0, s-maxage=60');
 }
 async function showImage(name, s) {
   const index = NAME.test(name) && (await readIndex(Infinity));
