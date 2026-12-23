@@ -75,6 +75,6 @@ $('apply').onclick = async () => {
   const names = v => [...verdicts].filter(x => x[1] === v).map(x => x[0]), remove = names('remove');
   if (remove.length && !confirm(`Удалить навсегда картин: ${remove.length}?`)) return;
   $('apply').disabled = true;
-  try { await api({ approve: names('approve'), remove }); await load(); } catch (e) { $('note').textContent = e.message; sync(); }
+  try { await api({ approve: names('approve'), remove }); await load(); $('note').textContent ||= 'Сохранено. Посетители увидят изменения через одну-две минуты.'; } catch (e) { $('note').textContent = e.message; sync(); }
 };
 if (pass) load();
