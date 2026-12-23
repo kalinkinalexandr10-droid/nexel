@@ -90,6 +90,7 @@ async function wallFile() {
   }
   return null;
 }
+$('shareBtn').onclick = openShare;
 $('sCancel').onclick = () => $('shareDlg').close();
 $('shareDlg').querySelector('form').onsubmit = async e => {
   e.preventDefault();

@@ -303,13 +303,16 @@ hr { border: 0; border-top: 1px solid var(--raise); margin: 5px 0; }
   .brand, .meter { display: none; }
   .gap { width: 2px; }
 }
-@media (max-width: 820px) {
-  .bar { overflow-x: auto; scrollbar-width: none; }
+@media (max-width: 1150px) {
+  .bar { gap: 2px; padding: 0 4px; overflow-x: auto; scrollbar-width: none; }
   .bar > img, .long { display: none; }
-  .bar { gap: 2px; padding: 0 4px; }
   .bar .btn { padding: 0 8px; }
   .bar .seg button { padding: 0 6px; }
+}
+@media (max-width: 940px) {
   #zoomIn, #zoomOut, #helpBtn { display: none; }
+}
+@media (max-width: 820px) {
   main { flex-direction: column; }
   .rail, .left .rail { order: 3; flex-direction: column; border: 0; border-top: 1px solid var(--line); }
   .tools, .brushes { flex-direction: row; overflow: auto hidden; padding: 4px; }
